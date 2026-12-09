@@ -433,6 +433,10 @@ Optional:
             - enabled (optional)
             - role_arn (optional)
             - secret_arn (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -959,6 +963,11 @@ EOT
         secret_arn = optional(string)
       }))
     }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -1054,7 +1063,7 @@ EOT
         v.extended_s3_configuration == null || (v.extended_s3_configuration.file_extension == null || ((length(v.extended_s3_configuration.file_extension) >= 0 && length(v.extended_s3_configuration.file_extension) <= 50) && (can(regex("^$|\\.[0-9a-z!\\-_.*'()]+", v.extended_s3_configuration.file_extension)))))
       )
     ])
-    error_message = "all of: must be between 0 and 50 characters"
+    error_message = "all of: must be between 0 and 50 characters; must match ^$|\\.[0-9a-z!\\-_.*'()]+"
   }
   validation {
     condition = alltrue([
